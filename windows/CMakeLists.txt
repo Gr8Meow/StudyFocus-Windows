@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(StudyFocus CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
+add_executable(StudyFocus WIN32 main.cpp)
+target_compile_definitions(StudyFocus PRIVATE UNICODE _UNICODE)
+target_link_libraries(StudyFocus user32 gdi32 shell32)

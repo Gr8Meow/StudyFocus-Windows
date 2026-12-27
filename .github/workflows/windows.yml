@@ -1,0 +1,13 @@
+name: Build Windows app
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S windows -B build -A x64
+      - run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StudyFocus-windows
+          path: build/Release/StudyFocus.exe
